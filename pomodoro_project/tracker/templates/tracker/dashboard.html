@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Pomodoro - Dashboard</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; background: #f4f4f7; }
+    h1 { color: #2c3e50; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 0.6rem 1rem; border-bottom: 1px solid #ddd; text-align: left; }
+    th { background: #2c3e50; color: #fff; }
+    .phase-work { color: #c0392b; font-weight: bold; }
+    .phase-short_break { color: #27ae60; }
+    .phase-long_break { color: #2980b9; }
+  </style>
+</head>
+<body>
+  <h1>AI Pomodoro Dashboard</h1>
+  <p>Sessions logged from the desktop attention-monitoring client.</p>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th><th>Label</th><th>Phase</th><th>Rounds</th>
+        <th>Started</th><th>Duration</th>
+        <th>Time monitored (screen)</th><th>Time writing</th><th>Focus ratio</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in sessions %}
+      <tr>
+        <td>{{ s.id }}</td>
+        <td>{{ s.label|default:"-" }}</td>
+        <td class="phase-{{ s.current_phase }}">{{ s.get_current_phase_display }}</td>
+        <td>{{ s.completed_rounds }}</td>
+        <td>{{ s.started_at }}</td>
+        <td>{{ s.duration_seconds|floatformat:0 }}s</td>
+        <td>{{ s.monitor_seconds|floatformat:0 }}s</td>
+        <td>{{ s.writing_seconds|floatformat:0 }}s</td>
+        <td>{{ s.focus_ratio }}</td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="9">No sessions yet. Run the desktop app to start tracking.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
